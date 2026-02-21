@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5000"; // Your Express backend URL
+const API_BASE = "https://news-outlet-server.onrender.com"; 
 
 export const fetchNews = async (filters = {}) => {
   try {
@@ -33,13 +33,19 @@ export const registerUser = async (userData) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(userData),
     });
+
+    if (!res.ok) {
+      const text = await res.text();
+      console.error("Server returned error:", text);
+      return { message: "Server error" };
+    }
+
     return await res.json();
   } catch (err) {
     console.error("Error registering user:", err);
     return { message: "Frontend fetch error" };
   }
 };
-
 export const loginUser = async (userData) => {
   try {
     const res = await fetch(`${API_BASE}/api/auth/login`, {
@@ -47,6 +53,13 @@ export const loginUser = async (userData) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(userData),
     });
+
+    if (!res.ok) {
+      const text = await res.text(); 
+      console.error("Server returned error (login):", text);
+      return { message: "Server error" };
+    }
+
     return await res.json();
   } catch (err) {
     console.error("Error logging in:", err);
